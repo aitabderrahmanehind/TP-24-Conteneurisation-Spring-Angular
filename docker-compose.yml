@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  smart-home-db:
+    image: postgres:15
+    container_name: smart-home-db
+    environment:
+      POSTGRES_DB: smart-house
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  # Backend Spring Boot
+  smart-home-backend:
+    build: ./Smart_Home_back
+    container_name: smart-home-backend
+    ports:
+      - "8085:8085"
+    depends_on:
+    build:
+      context: ./smartHome-front
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+
